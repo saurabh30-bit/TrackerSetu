@@ -2,7 +2,7 @@
 
 An AI-powered civic complaint mapping and prioritization system designed for Kankavli Smart City. This application leverages Google Gemini AI to analyze, prioritize, and provide real-time environment alerts, helping citizens and administrators manage urban issues efficiently.
 
-![Civic Pulse Banner](https://picsum.photos/seed/civic/1200/400)
+
 
 ## 🚀 Key Features
 
