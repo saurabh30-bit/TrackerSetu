@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-primary: #0F172A;
+  --color-brand-secondary: #1E293B;
+  --color-brand-accent: #2563EB;
+  --color-brand-success: #10B981;
+  --color-brand-danger: #EF4444;
+  --color-brand-bg: #F8FAFC;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-primary;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Leaflet Customizations */
+.leaflet-container {
+  font-family: inherit;
+}
+
+.custom-popup .leaflet-popup-content-wrapper {
+  @apply rounded-xl shadow-xl border-none p-0 overflow-hidden;
+}
+
+.custom-popup .leaflet-popup-content {
+  @apply m-0 p-0;
+}
+
+.custom-popup .leaflet-popup-tip {
+  @apply shadow-none;
+}

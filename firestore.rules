@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: complaints
+    // Document ID: auto-generated
+    // Fields:
+    //   - description: string (required, 1-1000 chars)
+    //   - imageUrl: string (required, valid URL)
+    //   - latitude: number (required)
+    //   - longitude: number (required)
+    //   - areaName: string (required, 1-100 chars)
+    //   - detectedType: string (required)
+    //   - urgencyScore: number (required, 1-10)
+    //   - priority: string (required, High/Medium/Low)
+    //   - explanation: string (optional)
+    //   - status: string (required, pending)
+    //   - createdAt: timestamp (required)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidComplaint(data) {
+      return data.keys().hasAll(['description', 'imageUrl', 'latitude', 'longitude', 'areaName', 'detectedType', 'urgencyScore', 'priority', 'status', 'createdAt', 'explanation']) &&
+             data.description is string && data.description.size() > 0 && data.description.size() <= 1000 &&
+             data.imageUrl is string && (data.imageUrl.matches("^https://.*") || data.imageUrl.matches("^http://.*")) &&
+             data.latitude is number &&
+             data.longitude is number &&
+             data.areaName is string && data.areaName.size() > 0 && data.areaName.size() <= 100 &&
+             data.detectedType is string &&
+             data.urgencyScore is number && data.urgencyScore >= 1 && data.urgencyScore <= 10 &&
+             data.priority in ['High', 'Medium', 'Low'] &&
+             data.status == 'pending' &&
+             data.createdAt is timestamp &&
+             data.explanation is string;
+    }
+
+    match /test/connection {
+      allow read: if true;
+    }
+
+    match /complaints/{complaintId} {
+      // Public read for the dashboard/map
+      allow read: if true;
+      
+      // Simplified create for troubleshooting
+      allow create: if true;
+      
+      // No updates or deletes allowed for now
+      allow update, delete: if false;
+    }
+  }
+}

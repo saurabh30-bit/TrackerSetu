@@ -1,0 +1,5 @@
+{
+  "name": "GeoAI Complaint System for Kankavli",
+  "description": "AI-powered civic complaint mapping and prioritization system for Kankavli Smart City with Google Authentication and real-time community reporting.",
+  "requestFramePermissions": ["camera", "geolocation"]
+}
